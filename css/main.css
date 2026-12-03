@@ -23,5 +23,13 @@ body {
 }
 @font-face {
     font-family:"header";
-    src: url("../fonts/Anthropic Sans-fontiko/AnthropicSans-Text-Bold-Static.otf");
+    src: url("../fonts/RockoFLF-Bold.ttf");
+}
+@font-face {
+    font-family:"text";
+    src: url("../fonts/RockoFLF.ttf");
+}
+@font-face {
+    font-family:"iran-sanse";
+    src: url("../fonts/fa/IRANSansWeb.ttf");
 }
