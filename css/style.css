@@ -1,6 +1,6 @@
 div.container {
     width: 80%;
-    height: 80vh;
+    min-height: 80vh;
     /*background-color: burlywood;*/
     border-radius: 15px;
     display: flex;
@@ -12,23 +12,31 @@ div.container {
 
 }
 
-.header {
+.header h1 {
     width: 100%;
     height: 15vh;
     display: flex;
     flex-direction: row;
     justify-content: center;
+    text-shadow: 1px 2px 2px darkgray;
     align-items: center;
-    color: rgba(0,0,0, 0.6);
-    font-size: 1.3rem;
+    color: rgba(0, 0, 0, 0.6);
+    font-size: 3rem;
+
+}
+
+h1 {
+
+    align-items: center;
+    color: rgba(0, 0, 0, 0.6);
     text-transform: uppercase;
     font-family: header, serif;
-    text-shadow: 1px 2px 2px darkgray;
+    font-size: 1.3rem;
 }
 
 .boardContainer {
     width: 100%;
-    height: 70vh;
+    min-height: 70vh;
     display: flex;
     flex-direction: row;
     justify-content: space-evenly;
@@ -37,7 +45,7 @@ div.container {
 
 .todo, .doing, .done, .input {
     width: 20%;
-    height: 60vh;
+    min-height: 60vh;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
@@ -49,20 +57,21 @@ div.container {
     padding: 1rem;
 }
 
-.input{
+.input {
     height: 60vh;
     justify-content: space-evenly;
     font-family: header, iran-sanse, serif;
 }
+
 input[type=text] {
     font-family: text, iran-sanse, serif;
-    padding:0 10px;
+    padding: 0 10px;
     box-sizing: border-box;
 }
 
 label[for="inputText"] {
     font-family: text, serif;
-    color: whitesmoke;
+    color: rgba(0, 0, 0, 0.6);
 }
 
 input::placeholder {
@@ -76,9 +85,9 @@ button {
     height: 30px;
     border-radius: 15px;
     border: none;
-    background: rgba(255, 255,255, 0.1);
+    background: rgba(255, 255, 255, 0.1);
     color: white;
-    transition:all 300ms ease;
+    transition: all 300ms ease;
 
 }
 
@@ -89,8 +98,27 @@ button {
     border: none;
     box-sizing: border-box;
 }
-.activeBtn{
-    background: rgba(0, 0,0,0.1);
-    color:darkgray;
 
+.activeBtn {
+    background: rgba(0, 0, 0, 0.1);
+    color: darkgray;
+
+}
+
+.task {
+    width: 95%;
+    min-height:8vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid whiteSmoke;
+    background: rgba(255,255,255,0.3);
+    cursor: grab;
+    margin: 5px 0 ;
+    border-radius: 15px;
+}
+.task:active {
+    transform: scale(0.95);
+    cursor: grabbing;
 }
