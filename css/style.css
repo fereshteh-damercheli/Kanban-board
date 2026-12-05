@@ -7,7 +7,7 @@ div.container {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    border: 2px solid whiteSmoke;
+    border: 1px groove whiteSmoke;
     box-sizing: border-box;
 
 }
@@ -50,11 +50,12 @@ h1 {
     flex-direction: column;
     justify-content: flex-start;
     align-items: center;
-    border: 2px solid whitesmoke;
+    border: 2px groove whitesmoke;
     box-sizing: border-box;
     border-radius: 15px;
     background-color: rgba(255, 255, 255, 0.1);
     padding: 1rem;
+    position:relative;
 }
 
 .input {
@@ -67,6 +68,7 @@ input[type=text] {
     font-family: text, iran-sanse, serif;
     padding: 0 10px;
     box-sizing: border-box;
+
 }
 
 label[for="inputText"] {
@@ -84,24 +86,26 @@ button {
     width: 70px;
     height: 30px;
     border-radius: 15px;
-    border: none;
+    /*border: none;*/
     background: rgba(255, 255, 255, 0.1);
     color: white;
+    border: 1px groove whiteSmoke;
     transition: all 300ms ease;
 
 }
 
 .inputText {
-    width: 90%;
-    height: 5vh;
+    width: 100%;
+    height: 6vh;
     border-radius: 15px;
-    border: none;
+    border: 1px groove whiteSmoke;
     box-sizing: border-box;
 }
 
 .activeBtn {
     background: rgba(0, 0, 0, 0.1);
     color: darkgray;
+    /*border: 1px groove whiteSmoke;*/
 
 }
 
@@ -112,13 +116,33 @@ button {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    border: 2px solid whiteSmoke;
+    border: 1px groove whiteSmoke;
     background: rgba(255,255,255,0.3);
     cursor: grab;
     margin: 5px 0 ;
     border-radius: 15px;
+    color:rgba(0,0,0,0.7);
+    font-family: text,iran-sanse, serif;
 }
 .task:active {
     transform: scale(0.95);
     cursor: grabbing;
 }
+.error{
+    width:100%;
+    height:5vh;
+    /*position: absolute;*/
+    /*bottom:15vh;*/
+    /*left:15px;*/
+    font-size:13px;
+    /*letter-spacing: 1px;*/
+    text-align: center;
+    background:rgba(0,0,0,0.1);
+    border-radius: 5px;
+    line-height: 5vh;
+    box-sizing: border-box;
+}
+label.error{
+    color:brown;
+}
+
