@@ -21,15 +21,18 @@ body {
     backdrop-filter: blur(10px);
 
 }
+
 @font-face {
-    font-family:"header";
-    src: url("../fonts/RockoFLF-Bold.ttf");
+    font-family: "header";
+    src: url("../fonts/en/RobotoFlex-VariableFont_GRAD,XOPQ,XTRA,YOPQ,YTAS,YTDE,YTFI,YTLC,YTUC,opsz,slnt,wdth,wght.ttf");
 }
+
 @font-face {
-    font-family:"text";
-    src: url("../fonts/RockoFLF.ttf");
+    font-family: "text";
+    src: url("../fonts/en/RobotoFlex-VariableFont_GRAD,XOPQ,XTRA,YOPQ,YTAS,YTDE,YTFI,YTLC,YTUC,opsz,slnt,wdth,wght.ttf");
 }
+
 @font-face {
-    font-family:"iran-sanse";
+    font-family: "iran-sanse";
     src: url("../fonts/fa/IRANSansWeb.ttf");
 }
