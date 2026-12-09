@@ -9,31 +9,14 @@ addBtn.addEventListener("click", () => {
     setTimeout(() => {
         addBtn.classList.remove("activeBtn");
     }, 200);
-    const oldError=document.querySelector(".error");
-    if(oldError){
+    const oldError = document.querySelector(".error");
+    if (oldError) {
         oldError.remove();
     }
     if (input.value !== "") {
+        createTask(input.value, toDo);
+        saveTasks();
 
-        const task = document.createElement("div");
-        task.classList.add("task");
-        toDo.appendChild(task);
-        task.setAttribute("draggable", "true");
-        task.addEventListener("dragstart", () => {
-            task.classList.add("dragging");
-        })
-        task.addEventListener("dragend", () => {
-            task.classList.remove("dragging");
-        })
-        task.textContent = input.value;
-        let deleteBtn = document.createElement("button");
-        deleteBtn.classList.add("delete");
-        deleteBtn.textContent = "X";
-        task.appendChild(deleteBtn);
-        input.value = "";
-        deleteBtn.addEventListener("click", () => {
-            task.remove();
-        })
     } else {
 
         let emptyError = document.createElement("label");
@@ -46,6 +29,7 @@ addBtn.addEventListener("click", () => {
     }
 
 })
+
 
 const boards = [toDo, doing, done];
 boards.forEach(board => {
@@ -61,3 +45,63 @@ boards.forEach(board => {
     })
 
 })
+
+function createTask(text, board) {
+    const task = document.createElement("div");
+    task.classList.add("task");
+    board.appendChild(task);
+    task.setAttribute("draggable", "true");
+    task.addEventListener("dragstart", () => {
+        task.classList.add("dragging");
+    })
+    task.addEventListener("dragend", () => {
+        task.classList.remove("dragging");
+        saveTasks();
+    })
+    task.textContent = text;
+    let deleteBtn = document.createElement("button");
+    deleteBtn.classList.add("delete");
+    deleteBtn.textContent = "X";
+    task.appendChild(deleteBtn);
+    input.value = "";
+    deleteBtn.addEventListener("click", () => {
+        task.remove();
+        saveTasks();
+    })
+}
+input.addEventListener("keydown",(e)=>{
+if(e.key==="Enter") {
+    addBtn.click();
+}
+})
+
+//get tasks for save
+let getTexts = (board) => {
+    const texts = [];
+    const tasks = board.querySelectorAll(".task");
+    tasks.forEach(task => {
+        texts.push(task.firstChild.textContent);
+    });
+    return texts;
+}
+let saveTasks = () => {
+    localStorage.setItem("todo", JSON.stringify(getTexts(toDo)));
+    localStorage.setItem("doing", JSON.stringify(getTexts(doing)));
+    localStorage.setItem("done", JSON.stringify(getTexts(done)));
+}
+let loadBoard = (key, board) => {
+    const saved = localStorage.getItem(key);
+    if (saved === null) {
+        return;
+    }
+    const texts=JSON.parse(saved);
+    texts.forEach(text => {
+        createTask(text,board);
+    });
+}
+let loadTasks = () => {
+    loadBoard("todo",toDo);
+    loadBoard("doing",doing);
+    loadBoard("done",done);
+}
+loadTasks();
