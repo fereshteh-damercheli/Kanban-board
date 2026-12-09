@@ -67,6 +67,7 @@ h1 {
     scrollbar-width: thin;
     scroll-padding: 10px;
     scrollbar-color: rgba(0,0,0,0.5) transparent;
+    transition: all 200ms ease-in;
 }
 
 .input {
@@ -178,5 +179,8 @@ label.error {
 }
 .delete:hover {
     opacity: 1;
+}
+.activeBoard{
+    background: rgba(0, 0, 0,0.01);
 }
 

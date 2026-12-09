@@ -35,6 +35,11 @@ const boards = [toDo, doing, done];
 boards.forEach(board => {
     board.addEventListener("dragover", (e) => {
         e.preventDefault();
+        board.classList.add("activeBoard");
+
+    })
+    board.addEventListener("dragleave", (e) => {
+        board.classList.remove("activeBoard");
     })
     board.addEventListener("drop", (e) => {
         const dragging = document.querySelector(".dragging");
@@ -57,6 +62,7 @@ function createTask(text, board) {
     task.addEventListener("dragend", () => {
         task.classList.remove("dragging");
         saveTasks();
+
     })
     task.textContent = text;
     let deleteBtn = document.createElement("button");
