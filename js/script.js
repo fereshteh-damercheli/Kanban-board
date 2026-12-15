@@ -1,9 +1,13 @@
+// get element in js
 const addBtn = document.getElementById("add");
 const toDo = document.getElementById("todo");
 const doing = document.getElementById("doing");
 const done = document.getElementById("done");
 const input = document.getElementById("inputText");
 const inputBox = document.getElementById("input");
+
+// create add button for add tasks
+
 addBtn.addEventListener("click", () => {
     addBtn.classList.add("activeBtn");
     setTimeout(() => {
@@ -18,7 +22,7 @@ addBtn.addEventListener("click", () => {
         saveTasks();
 
     } else {
-
+        // create a warning text for prevent of add empty task
         let emptyError = document.createElement("label");
         emptyError.innerText = "there is no task to add.";
         emptyError.htmlFor = "inputText";
@@ -30,7 +34,7 @@ addBtn.addEventListener("click", () => {
 
 })
 
-
+// handle drag and drop in app
 const boards = [toDo, doing, done];
 boards.forEach(board => {
     board.addEventListener("dragover", (e) => {
@@ -50,7 +54,7 @@ boards.forEach(board => {
     })
 
 })
-
+//create new task function
 function createTask(text, board) {
     const task = document.createElement("div");
     task.classList.add("task");
@@ -81,6 +85,7 @@ if(e.key==="Enter") {
 }
 })
 
+
 //get tasks for save
 let getTexts = (board) => {
     const texts = [];
@@ -90,6 +95,7 @@ let getTexts = (board) => {
     });
     return texts;
 }
+// save gotten tasks
 let saveTasks = () => {
     localStorage.setItem("todo", JSON.stringify(getTexts(toDo)));
     localStorage.setItem("doing", JSON.stringify(getTexts(doing)));
@@ -105,6 +111,7 @@ let loadBoard = (key, board) => {
         createTask(text,board);
     });
 }
+// reload saved tasks on browser
 let loadTasks = () => {
     loadBoard("todo",toDo);
     loadBoard("doing",doing);
